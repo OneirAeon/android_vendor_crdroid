@@ -12,6 +12,15 @@ ADDITIONAL_SYSTEM_PROPERTIES += \
     ro.modversion=$(CR_VERSION) \
     ro.crdroidlegal.url=https://crdroid.net/legal.php
 
+# OneirAeon Maintainer
+_oneiraeon_empty :=
+_oneiraeon_space := $(_oneiraeon_empty) $(_oneiraeon_empty)
+_ONEIRAEON_MAINTAINER := $(strip $(if $(ONEIRAEON_MAINTAINER),$(ONEIRAEON_MAINTAINER),$(ONEIRAEON_MAINTAIN)))
+ifneq ($(_ONEIRAEON_MAINTAINER),)
+ADDITIONAL_SYSTEM_PROPERTIES += \
+    ro.oneiraeon.maintainer=$(subst $(_oneiraeon_space),_,$(_ONEIRAEON_MAINTAINER))
+endif
+
 # LineageOS Platform SDK Version
 ADDITIONAL_SYSTEM_PROPERTIES += \
     ro.lineage.build.version.plat.sdk=$(LINEAGE_PLATFORM_SDK_VERSION)
