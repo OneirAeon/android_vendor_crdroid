@@ -48,6 +48,11 @@ PRODUCT_PRODUCT_PROPERTIES += \
 PRODUCT_COPY_FILES += \
     vendor/lineage/prebuilt/common/etc/sysconfig/preinstalled-packages-platform-crdroid-product.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/sysconfig/preinstalled-packages-platform-crdroid-product.xml
 
+# Default permissions for Google Play services (exempts hard-restricted permissions
+# such as SMS/CallLog/BackgroundLocation even when third-party GApps packages omit them)
+PRODUCT_COPY_FILES += \
+    vendor/lineage/prebuilt/common/etc/default-permissions/default-permissions_com.google.android.gms.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/default-permissions/default-permissions_com.google.android.gms.xml
+
 # Disable async MTE on system_server
 PRODUCT_SYSTEM_EXT_PROPERTIES += \
     arm64.memtag.process.system_server=off
